@@ -144,6 +144,26 @@
 
 	color: #7d7070;
 }
+.product-care-list {
+	list-style-type: disc;
+	padding-left: 22px;
+	margin: 0;
+	color: #6A5D5D;
+	line-height: 1.8;
+}
+
+.product-care-list li {
+	padding-left: 4px;
+	margin-bottom: 10px;
+}
+
+.product-care-list li::marker {
+	color: #E6B8B7;
+}
+
+.product-care-list li:last-child {
+	margin-bottom: 0;
+}
 
 .product-category {
 	color: #c87878;

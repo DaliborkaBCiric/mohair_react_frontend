@@ -301,7 +301,19 @@ export default function ProductPage() {
           </div>
 
           <div className="product-info-content">
-            <p>{activeContent?.content}</p>
+            {activeTab === 'care' ? (
+                <ul className="product-care-list">
+                  {activeContent?.content
+                      ?.split('.')
+                      .map((item) => item.trim())
+                      .filter(Boolean)
+                      .map((item, index) => (
+                          <li key={index}>{item}.</li>
+                      ))}
+                </ul>
+            ) : (
+                <p>{activeContent?.content}</p>
+            )}
 
             <div className="handmade-note">
               <div className="handmade-icon">
