@@ -41,4 +41,5 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ email }),
     }),
+  getSiteSettings: () => request('/site-settings'),
 }

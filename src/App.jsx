@@ -15,11 +15,43 @@ import OrderSuccess from './pages/OrderSuccess.jsx'
 import StaticPage from './pages/StaticPage.jsx'
 import MaterialsPage from './pages/MaterialsPage.jsx'
 import MaterialDetailPage from './pages/MaterialDetailPage.jsx'
+import { useState, useEffect } from 'react'
+import { api } from './services/api'
 
 export default function App() {
-  const COMING_SOON = true
+  const [comingSoon, setComingSoon] = useState(null)
 
-  if (COMING_SOON) {
+  useEffect(() => {
+    let active = true
+
+    async function loadSettings() {
+      try {
+        const data = await api.getSiteSettings()
+
+        if (active) {
+          setComingSoon(data.coming_soon !== false)
+        }
+      } catch (error) {
+        console.error('Greška pri učitavanju podešavanja:', error)
+
+        if (active) {
+          setComingSoon(true)
+        }
+      }
+    }
+
+    loadSettings()
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  if (comingSoon === null) {
+    return <div>Učitavanje...</div>
+  }
+
+  if (comingSoon) {
     return <ComingSoonPage />
   }
 

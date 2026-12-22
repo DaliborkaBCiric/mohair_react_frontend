@@ -8,6 +8,7 @@ import amigurumiIcon from '../assets/amigurumi_icon.png'
 import blanketIcon from '../assets/blanket_icon.png'
 import setIcon from '../assets/set_icon.png'
 import socksIcon from '../assets/socks_icon.png'
+import clothesIcon from '../assets/clothes_icon.png'
 import { SlidersHorizontal } from "lucide-react"
 import CollaborationBanner from '../components/banners/CollaborationBanner.jsx'
 
@@ -31,6 +32,7 @@ const categoryIconMap = {
   'blanket_icon.png': blanketIcon,
   'set_icon.png': setIcon,
   'socks_icon.png': socksIcon,
+  'clothes_icon.png': clothesIcon,
 }
 
 function getCategoryIcon(icon) {
