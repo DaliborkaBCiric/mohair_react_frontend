@@ -200,6 +200,8 @@
 	line-height: 1.7;
 	max-width: 640px;
 	margin: 0;
+	white-space: pre-line;
+	overflow-wrap: break-word;
 }
 
 .product-specs {
@@ -415,6 +417,7 @@
 	font-size: 15px;
 	line-height: 1.8;
 	color: #5f5555;
+	white-space: pre-line;
 }
 
 .handmade-note {

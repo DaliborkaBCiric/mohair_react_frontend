@@ -166,7 +166,12 @@ export default function ProductPage() {
             <div className="product-line" />
 
             <p className="product-description">
-              {product.description || 'Opis proizvoda trenutno nije dostupan.'}
+              {product.short_description
+                  ?.split(/\r?\n\s*\r?\n/)
+                  .filter(paragraph => paragraph.trim())
+                  .map((paragraph, index) => (
+                      <p key={index}>{paragraph.trim()}</p>
+                  )) || 'Opis proizvoda trenutno nije dostupan.'}
             </p>
 
             <div className="product-specs">
