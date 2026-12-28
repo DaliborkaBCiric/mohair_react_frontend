@@ -948,6 +948,7 @@ h2 {
 }
 
 .footer-column a,
+.footer-column .footer-cookie-link,
 .footer-column span {
   margin-bottom: 7px;
   font-size: 13px;

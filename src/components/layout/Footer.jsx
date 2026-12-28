@@ -1,12 +1,12 @@
-import { Link } from 'react-router-dom'
-import { SITE } from '../../confg/config'
-import { Mail, Truck, BadgeCheck, RotateCcw, Headset } from 'lucide-react'
+import {Link} from 'react-router-dom'
+import {SITE} from '../../confg/config'
+import {Mail, Truck, BadgeCheck, RotateCcw, Headset} from 'lucide-react'
 
 import {
   FaInstagram,
   FaPinterestP
 } from 'react-icons/fa'
-import { useAppData } from '../../context/AppDataContext'
+import {useAppData} from '../../context/AppDataContext'
 
 import logo from '../../assets/logo-main.png'
 
@@ -24,7 +24,7 @@ export default function Footer() {
       <section className="service-strip">
         <div className="container service-strip-inner">
           <div className="service-item">
-            <Truck size={40} strokeWidth={0.9} />
+            <Truck size={40} strokeWidth={0.9}/>
             <div>
               <b>BESPLATNA DOSTAVA</b>
               <span>Za porudžbine preko 5000 RSD</span>
@@ -32,7 +32,7 @@ export default function Footer() {
           </div>
 
           <div className="service-item">
-            <BadgeCheck size={40} strokeWidth={0.9} />
+            <BadgeCheck size={40} strokeWidth={0.9}/>
             <div>
               <b>SIGURNA KUPOVINA</b>
               <span>100% zaštita podataka</span>
@@ -40,7 +40,7 @@ export default function Footer() {
           </div>
 
           <div className="service-item">
-            <RotateCcw size={40} strokeWidth={0.9} />
+            <RotateCcw size={40} strokeWidth={0.9}/>
             <div>
               <b>LAKO VRAĆANJE</b>
               <span>14 dana mogućnost povrata</span>
@@ -48,7 +48,7 @@ export default function Footer() {
           </div>
 
           <div className="service-item">
-            <Headset size={40} strokeWidth={0.9} />
+            <Headset size={40} strokeWidth={0.9}/>
             <div>
               <b>PODRŠKA</b>
               <span>Tu smo za vas</span>
@@ -58,7 +58,7 @@ export default function Footer() {
       </section>
       <div className="footer-inner">
         <div className="footer-logo">
-          <img src={logo} alt="Mohair Studio" />
+          <img src={logo} alt="Mohair Studio"/>
         </div>
 
         <div className="footer-about">
@@ -68,9 +68,9 @@ export default function Footer() {
           </p>
 
           <div className="footer-social">
-            <a href={SITE.socials.instagram}><FaInstagram /></a>
-            <a href={SITE.socials.pinterest}><FaPinterestP /></a>
-            <a href={`mailto:${SITE.email}`}><Mail /></a>
+            <a href={SITE.socials.instagram}><FaInstagram/></a>
+            <a href={SITE.socials.pinterest}><FaPinterestP/></a>
+            <a href={`mailto:${SITE.email}`}><Mail/></a>
           </div>
         </div>
 
@@ -88,6 +88,15 @@ export default function Footer() {
           <Link to="/dostava-i-placanje">Dostava i plaćanje</Link>
           <Link to="/povrat-i-zamena">Povrat i zamena</Link>
           <Link to="/kontakt">Kontakt</Link>
+          <Link
+            to="#"
+            onClick={(e) => {
+              e.preventDefault()
+              window.dispatchEvent(new Event('open-cookie-settings'))
+            }}
+          >
+            Podešavanja kolačića
+          </Link>
         </div>
 
         <div className="footer-column">
