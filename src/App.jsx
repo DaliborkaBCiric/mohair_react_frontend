@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import ComingSoonPage from './pages/ComingSoonPage'
 import MainLayout from './components/layout/MainLayout.jsx'
+import LoadingPage from './components/ui/LoadingPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import ShopPage from './pages/ShopPage.jsx'
 import ProductPage from './pages/ProductPage.jsx'
@@ -48,7 +49,7 @@ export default function App() {
   }, [])
 
   if (comingSoon === null) {
-    return <div>Učitavanje...</div>
+    return <LoadingPage />
   }
 
   if (comingSoon) {

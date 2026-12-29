@@ -16,11 +16,15 @@ import {
 	Handshake,
 	Mail
 } from 'lucide-react'
-import { SiTeal } from 'react-icons/si'
+import SEO from '../components/seo/SEO.jsx'
 
 export default function Collaborate() {
 	return (
 		<main className="collab-page">
+			<SEO
+				title="Saradnja – Postani deo Mohair Studio priče"
+				description="Pridružite se Mohair Studio zajednici kreativnih autora. Otvoreni smo za saradnju sa malim radionicama i kreatorima autentičnih rukotvorina."
+			/>
 			<section className="collab-hero">
 				<div className="collab-hero-content">
 					<h1>

@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
-import { useEffect, useState } from 'react'
-import { api } from '../services/api'
-import { Mail, Heart, Gift, MoveRight } from 'lucide-react'
+import {Link} from 'react-router-dom'
+import {useEffect, useState} from 'react'
+import {api} from '../services/api'
+import {Mail, Heart, Gift, MoveRight} from 'lucide-react'
 import ProductCarousel from '../components/product/ProductCarousel.jsx'
 import Button from '../components/ui/Button.jsx'
+import SEO from '../components/seo/SEO.jsx'
 import heartIcon from '../assets/heart-icon.png'
 import HeartIcon from "../assets/icon_heart.png";
 import GiftIcon from "../assets/icon_gift.png";
@@ -74,11 +75,15 @@ export default function HomePage() {
 
   return (
     <>
+      <SEO
+        title="Mohair Studio | Ručno pleteni proizvodi"
+        description="Otkrijte ručno pletenu odeću, igračke, ćebad i poklon setove od prirodnih materijala. Unikatni proizvodi izrađeni sa ljubavlju i pažnjom."
+      />
       <section className="hero">
         <div className="container hero-content">
           <div className="hero-text">
             <div className='eyebrowDiv'>
-              <span className="eyebrow">RUČNO RAĐENO <img src={heartIcon} alt="Icon-heart" /></span>
+              <span className="eyebrow">RUČNO RAĐENO <img src={heartIcon} alt="Icon-heart"/></span>
             </div>
             <h1>
               Sa ljubavlju.
@@ -96,25 +101,25 @@ export default function HomePage() {
 
         <div className="benefits">
           <div className="benefit-item">
-            <img src={HeartIcon} alt="" />
+            <img src={HeartIcon} alt=""/>
             <b>RUČNI RAD</b>
             <span>Sa ljubavlju</span>
           </div>
 
           <div className="benefit-item">
-            <img src={Leaf} alt="leaf" />
+            <img src={Leaf} alt="leaf"/>
             <b>PRIRODNI MATERIJALI</b>
             <span>Pamuk & vuna</span>
           </div>
 
           <div className="benefit-item">
-            <img src={GiftIcon} alt="" />
+            <img src={GiftIcon} alt=""/>
             <b>POKLON PAKOVANJE</b>
             <span>Spremno za darivanje</span>
           </div>
 
           <div className="benefit-item">
-            <img src={TruckIcon} alt="" />
+            <img src={TruckIcon} alt=""/>
             <b>BESPLATNA DOSTAVA</b>
             <span>Za porudžbine preko 5000 RSD</span>
           </div>
@@ -135,7 +140,7 @@ export default function HomePage() {
                 to={`/prodavnica?category=${category.slug}`}
                 key={category.id}
               >
-                <img src={`${category.image}`} alt={category.name} />
+                <img src={`${category.image}`} alt={category.name}/>
 
                 <h3>{category.name}</h3>
 
@@ -147,7 +152,7 @@ export default function HomePage() {
           )}
         </div>
       </section>
-      <CollaborationBanner />
+      <CollaborationBanner/>
       <section className="section container">
         <div className="section-header">
           <div className="section-title">
@@ -155,15 +160,15 @@ export default function HomePage() {
           </div>
 
           <Link to="/prodavnica" className="section-link">
-            Pogledaj sve proizvode <MoveRight color='#d99c9a' />
+            Pogledaj sve proizvode <MoveRight color='#d99c9a'/>
           </Link>
         </div>
-        <ProductCarousel products={products.slice(0, 8)} />
+        <ProductCarousel products={products.slice(0, 8)}/>
       </section>
       <section className="promo-section container">
         <div className="promo-card">
           <div className="promo-icon">
-            <Gift strokeWidth={1} />
+            <Gift strokeWidth={1}/>
           </div>
 
           <div className="promo-content">
@@ -178,7 +183,7 @@ export default function HomePage() {
 
         <div className="promo-card promo-newsletter">
           <div className="promo-icon">
-            <Mail strokeWidth={1} />
+            <Mail strokeWidth={1}/>
           </div>
 
           <div className="promo-content">
@@ -209,7 +214,7 @@ export default function HomePage() {
 
         <div className="promo-card">
           <div className="promo-icon">
-            <Heart strokeWidth={1} color='#e7b1ae' />
+            <Heart strokeWidth={1} color='#e7b1ae'/>
           </div>
 
           <div className="promo-content">

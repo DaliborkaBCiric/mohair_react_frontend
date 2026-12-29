@@ -1,8 +1,7 @@
-import { SITE } from '../confg/config.js'
-import { Link } from 'react-router-dom'
-import { useState } from 'react'
-import { api } from '../services/api'
-import { PhoneCall, Mail, MapPin, Gift, HeartHandshake } from 'lucide-react'
+import {SITE} from '../confg/config.js'
+import {useState} from 'react'
+import {api} from '../services/api'
+import {PhoneCall, Mail, MapPin, Gift, HeartHandshake} from 'lucide-react'
 import {
   FaInstagram,
   FaPinterestP
@@ -10,6 +9,7 @@ import {
 import contactToys from '../assets/contact-toys.png'
 import '../styles/contact.css'
 import CollaborationBanner from '../components/banners/CollaborationBanner.jsx'
+import SEO from '../components/seo/SEO.jsx'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -23,7 +23,7 @@ export default function ContactPage() {
   const [error, setError] = useState('')
 
   function handleChange(e) {
-    const { name, value } = e.target
+    const {name, value} = e.target
 
     setFormData(prev => ({
       ...prev,
@@ -55,27 +55,33 @@ export default function ContactPage() {
       setLoading(false)
     }
   }
+
   return (
     <main className="contact-page">
+      <SEO
+        title="Kontakt i porudžbine"
+        description="Kontaktirajte Mohair Studio za informacije o proizvodima, porudžbinama, izradi po želji, dostavi i svim drugim pitanjima."
+      />
+
       <section className="contact-top container">
         <div className="contact-left">
           <h1>Kontaktirajte nas</h1>
           <p>
             Tu smo za sva vaša pitanja, porudžbine i sugestije.
-            <br />
+            <br/>
             Pišite nam sa poverenjem!
           </p>
 
           <div className="contact-info-list">
-            <div><PhoneCall /><span>{SITE.phoneDisplay}<br />Ponedeljak - Petak: 09h – 17h</span></div>
-            <div><Mail /><span>{SITE.email}<br />Odgovaramo u roku od 24h</span></div>
-            <div><MapPin /><span>{SITE.address}</span></div>
+            <div><PhoneCall/><span>{SITE.phoneDisplay}<br/>Ponedeljak - Petak: 09h – 17h</span></div>
+            <div><Mail/><span>{SITE.email}<br/>Odgovaramo u roku od 24h</span></div>
+            <div><MapPin/><span>{SITE.address}</span></div>
           </div>
 
           <div className="socials">
-            <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer"><FaInstagram /></a>
-            <a href={SITE.socials.pinterest} target="_blank" rel="noopener noreferrer"><FaPinterestP /></a>
-            <a href={`mailto:${SITE.email}`}><Mail /></a>
+            <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer"><FaInstagram/></a>
+            <a href={SITE.socials.pinterest} target="_blank" rel="noopener noreferrer"><FaPinterestP/></a>
+            <a href={`mailto:${SITE.email}`}><Mail/></a>
           </div>
         </div>
 
@@ -124,11 +130,11 @@ export default function ContactPage() {
           </div>
 
           <div className="image-side">
-            <img src={contactToys} alt="Heklane igračke" />
+            <img src={contactToys} alt="Heklane igračke"/>
           </div>
         </div>
       </section>
-      <CollaborationBanner />
+      <CollaborationBanner/>
       <section className="contact-bottom container">
         <div className="faq-card">
           <h2>Najčešća pitanja</h2>
@@ -161,7 +167,7 @@ export default function ContactPage() {
         <div className="delivery-card">
           <div className="delivery-content">
             <div className="delivery-row">
-              <HeartHandshake />
+              <HeartHandshake/>
               <div>
                 <h3>BESPLATNA DOSTAVA</h3>
                 <p>Za porudžbine preko 5000 RSD</p>
@@ -169,7 +175,7 @@ export default function ContactPage() {
             </div>
 
             <div className="delivery-row">
-              <Gift />
+              <Gift/>
               <div>
                 <h3>PAKOVANJE</h3>
                 <p>Svaki proizvod pažljivo pakujemo i spremamo za poklon.</p>

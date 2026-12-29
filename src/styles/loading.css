@@ -1,0 +1,68 @@
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.loading-full-page {
+  min-height: 60vh;
+  padding: 40px 20px;
+}
+
+.loading-inline {
+  min-height: 160px;
+  padding: 20px;
+}
+
+.loading-spinner {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid #f0ddda;
+  border-top-color: #d99c9a;
+  border-radius: 50%;
+  animation: loading-spin 1.2s linear infinite;
+}
+
+.loading-spinner span {
+  color: #d99c9a;
+  font-size: 30px;
+}
+
+.loading-brand {
+  margin-top: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: #6b5149;
+}
+
+.loading-message {
+  margin: 0;
+  font-size: 14px;
+  color: #927b74;
+  letter-spacing: 0.4px;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner::before {
+    animation: none;
+  }
+}

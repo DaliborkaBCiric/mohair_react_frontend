@@ -9,6 +9,7 @@ import {
 import {useAppData} from '../../context/AppDataContext'
 
 import logo from '../../assets/logo-main.png'
+import LoadingPage from "../ui/LoadingPage.jsx";
 
 export default function Footer() {
   const {
@@ -17,7 +18,7 @@ export default function Footer() {
   } = useAppData()
 
   if (loading) {
-    return <p>Učitavanje...</p>
+    return <LoadingPage />
   }
   return (
     <footer className="footer">

@@ -1,151 +1,185 @@
-import { useState, useEffect, useMemo } from 'react'
-import { useParams, Link } from 'react-router-dom'
-import { api } from '../services/api'
-import { useAppData } from '../context/AppDataContext'
-import { formatDate } from '../utils/common'
+import {useState, useEffect, useMemo} from 'react'
+import {useParams, Link} from 'react-router-dom'
+import {api} from '../services/api'
+import {useAppData} from '../context/AppDataContext'
+import {formatDate} from '../utils/common'
 import '../styles/blog-post.css'
 import instagram from '../assets/svg_icons/instagram.svg'
-import { SITE } from '../confg/config.js'
+import {SITE} from '../confg/config.js'
 import CollaborationBanner from '../components/banners/CollaborationBanner.jsx'
+import SEO from '../components/seo/SEO.jsx'
+import LoadingPage from "../components/ui/LoadingPage.jsx";
 
 export default function BlogPost() {
-	const { slug } = useParams()
+  const {slug} = useParams()
 
-	const {
-		blogCategories,
-		latestPosts,
-		loading
-	} = useAppData()
+  const {
+    blogCategories,
+    latestPosts,
+    loading
+  } = useAppData()
 
-	const [post, setPost] = useState(null)
-	const [loadingPost, setLoadingPost] = useState(true)
+  const [post, setPost] = useState(null)
+  const [loadingPost, setLoadingPost] = useState(true)
 
-	useEffect(() => {
-		if (!slug) return
+  useEffect(() => {
+    if (!slug) return
 
-		async function loadPost() {
-			try {
-				setLoadingPost(true)
+    let ignore = false
 
-				const postData = await api.getBlogPost(slug)
+    async function loadPost() {
+      try {
+        setLoadingPost(true)
+        setPost(null)
 
-				setPost(postData)
-			} catch (error) {
-				console.error(error)
-			} finally {
-				setLoadingPost(false)
-			}
-		}
+        const postData = await api.getBlogPost(slug)
 
-		loadPost()
-	}, [slug])
+        if (!ignore) {
+          setPost(postData)
+        }
+      } catch (error) {
+        if (!ignore) {
+          console.error(error)
+          setPost(null)
+        }
+      } finally {
+        if (!ignore) {
+          setLoadingPost(false)
+        }
+      }
+    }
 
-	const filteredLatestPosts = useMemo(() => {
-		return latestPosts.filter((p) => p.slug !== slug)
-	}, [latestPosts, slug])
+    loadPost()
 
-	if (loading || loadingPost) {
-		return <p>Učitavanje...</p>
-	}
+    return () => {
+      ignore = true
+    }
+  }, [slug])
 
-	if (!post) {
-		return <p>Post nije pronađen.</p>
-	}
+  const filteredLatestPosts = useMemo(() => {
+    return latestPosts.filter((p) => p.slug !== slug)
+  }, [latestPosts, slug])
 
-	return (
-		<main className="blog-post-page">
-			<div className="blog-post-container">
-				<div className="blog-post-layout">
-					<article className="blog-post-content">
-						<div className="post-meta">
-							<span>NOVOSTI</span>
-							<span>•</span>
-							<span>{formatDate(post.published_at)}</span>
-						</div>
+  if (
+    loading ||
+    loadingPost ||
+    (post && post.slug !== slug)
+  ) {
+    return <LoadingPage />
+  }
 
-						<h1>{post.title}</h1>
-						<div className="title-heart">♡</div>
+  if (!post) {
+    return <p>Post nije pronađen.</p>
+  }
 
-						<p className="post-intro">
-							{post.excerpt}
-						</p>
+  const seoTitle =
+    post.meta_title?.trim() ||
+    post.title
 
-						<img
-							className="post-hero-image"
-							src={post.featured_image}
-							alt={post.title}
-						/>
+  const seoDescription = (
+    post.meta_description?.trim() ||
+    post.excerpt?.trim() ||
+    `${post.title} – pročitajte više na Mohair Studio blogu.`
+  ).replace(/\s+/g, ' ').trim()
 
-						<div
-							className="post-body"
-							dangerouslySetInnerHTML={{ __html: post.content }}
-						/>
-					</article>
+  return (
+    <main className="blog-post-page">
+      <SEO
+        title={seoTitle}
+        description={seoDescription}
+      />
+      <div className="blog-post-container">
+        <div className="blog-post-layout">
+          <article className="blog-post-content">
+            <div className="post-meta">
+              <span>NOVOSTI</span>
+              <span>•</span>
+              <span>{formatDate(post.published_at)}</span>
+            </div>
 
-					<aside className="blog-sidebar">
-						<section className="sidebar-card">
-							<h3>Kategorije</h3>
+            <h1>{post.title}</h1>
+            <div className="title-heart">♡</div>
 
-							{blogCategories.map((category) => (
-								<Link
-									key={category.id}
-									to={`/blog?category=${category.id}`}
-								>
-									{category.name}
-								</Link>
-							))}
-						</section>
+            <p className="post-intro">
+              {post.excerpt}
+            </p>
 
-						<section className="sidebar-card">
-							<h3>Istaknuti postovi</h3>
+            <img
+              className="post-hero-image"
+              src={post.featured_image}
+              alt={post.title}
+            />
 
-							{filteredLatestPosts.map((item) => (
-								<Link
-									key={item.id}
-									to={`/blog/${item.slug}`}
-									className="featured-post"
-								>
-									<img
-										src={item.featured_image}
-										alt={item.title}
-									/>
+            <div
+              className="post-body"
+              dangerouslySetInnerHTML={{__html: post.content}}
+            />
+          </article>
 
-									<span>
+          <aside className="blog-sidebar">
+            <section className="sidebar-card">
+              <h3>Kategorije</h3>
+
+              {blogCategories.map((category) => (
+                <Link
+                  key={category.id}
+                  to={`/blog?category=${category.id}`}
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </section>
+
+            <section className="sidebar-card">
+              <h3>Istaknuti postovi</h3>
+
+              {filteredLatestPosts.map((item) => (
+                <Link
+                  key={item.id}
+                  to={`/blog/${item.slug}`}
+                  className="featured-post"
+                >
+                  <img
+                    src={item.featured_image}
+                    alt={item.title}
+                  />
+
+                  <span>
 										<strong>{item.title}</strong>
 
 										<small>
 											{formatDate(item.published_at)}
 										</small>
 									</span>
-								</Link>
-							))}
-						</section>
+                </Link>
+              ))}
+            </section>
 
-						<a
-							href={SITE.socials.instagram}
-							target="_blank"
-							rel="noreferrer"
-							className="instagram-card"
-						>
-							<img src={instagram} alt="instagram" />
+            <a
+              href={SITE.socials.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="instagram-card"
+            >
+              <img src={instagram} alt="instagram"/>
 
-							<h3>Pratite nas</h3>
+              <h3>Pratite nas</h3>
 
-							<span className="instagram-handle">
+              <span className="instagram-handle">
 								@mohair.studio
 							</span>
 
-							<p>
-								za još inspiracije i novosti!
-							</p>
+              <p>
+                za još inspiracije i novosti!
+              </p>
 
-							<span className="instagram-heart">♡</span>
-						</a>
+              <span className="instagram-heart">♡</span>
+            </a>
 
-						<CollaborationBanner />
-					</aside>
-				</div>
-			</div>
-		</main>
-	)
+            <CollaborationBanner/>
+          </aside>
+        </div>
+      </div>
+    </main>
+  )
 }

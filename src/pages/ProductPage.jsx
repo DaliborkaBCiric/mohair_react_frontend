@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { useAppData } from '../context/AppDataContext'
 import { useCart } from '../context/CartContext.jsx'
+import SEO from '../components/seo/SEO.jsx'
 import "../styles/product.css"
 import yarnHart from '../assets/yarn-heart.png'
 
@@ -75,6 +76,15 @@ export default function ProductPage() {
   if (!product) {
     return <main className="product-detail-page">Proizvod nije pronađen.</main>
   }
+  const seoTitle =
+    product.meta_title?.trim() ||
+    product.name
+
+  const seoDescription = (
+    product.meta_description?.trim() ||
+    product.short_description?.trim() ||
+    `${product.name} – ručno izrađen proizvod iz Mohair Studio kolekcije.`
+  ).replace(/\s+/g, ' ').trim()
 
   const category = categories.find(
     c => c.id === product.category_id
@@ -111,6 +121,10 @@ export default function ProductPage() {
 
   return (
     <>
+      <SEO
+        title={seoTitle}
+        description={seoDescription}
+      />
       <nav className="breadcrumb">
         <Link to="/">Početna</Link>
         <span className="breadcrumb-separator">›</span>
@@ -182,7 +196,7 @@ export default function ProductPage() {
                 </div>
 
                 {product.material ? (
-                  <Link to={`/materijali/${product.material.slug}`}>
+                  <Link to={`/materijal/${product.material.slug}`}>
                     <strong>{product.material.name}</strong>
                   </Link>
                 ) : (

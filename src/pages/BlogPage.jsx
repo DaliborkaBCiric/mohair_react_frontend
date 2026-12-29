@@ -1,23 +1,38 @@
-import { useMemo, useState } from 'react'
-import { useAppData } from '../context/AppDataContext'
-import { formatDate } from '../utils/common'
+import {useMemo, useState} from 'react'
+import {useAppData} from '../context/AppDataContext'
+import {formatDate} from '../utils/common'
 import '../styles/blog.css'
 import CollaborationBanner from '../components/banners/CollaborationBanner'
+import SEO from '../components/seo/SEO.jsx'
+import LoadingPage from '../components/ui/LoadingPage.jsx'
 
 export default function Blog() {
-  const { blogPosts, blogCategories, loading } = useAppData()
+  const {blogPosts, blogCategories, loading} = useAppData()
   const [category, setCategory] = useState(0)
 
   const filtered = useMemo(() => {
     return blogPosts.filter((p) => category === 0 || p.category_id === category)
   }, [blogPosts, category])
 
+
+  const BLOG_SEO = {
+    title: 'Blog – Pletenje, ručni rad i prirodni materijali',
+    description:
+      'Otkrijte savete o pletenju, održavanju prirodnih materijala, ručno rađenim proizvodima i inspiraciju za poklone na Mohair Studio blogu.'
+  }
+
   if (loading) {
-    return <p>Učitavanje...</p>
+    return (
+      <>
+        <SEO {...BLOG_SEO} />
+        <LoadingPage message="Učitavanje postova..." />
+      </>
+    )
   }
 
   return (
     <main className="blog-page">
+      <SEO {...BLOG_SEO} />
       <div className="blog-container">
         <section className="blog-header">
           <h1>Blog</h1>
@@ -53,7 +68,7 @@ export default function Blog() {
             filtered.map((post) => (
               <article className="blog-card" key={post.id}>
                 <a href={`/blog/${post.slug}`} className="blog-card-image">
-                  <img src={post.featured_image} alt={post.title} />
+                  <img src={post.featured_image} alt={post.title}/>
                 </a>
 
                 <div className="blog-card-body">
@@ -80,7 +95,7 @@ export default function Blog() {
           )}
         </section>
 
-        <CollaborationBanner />
+        <CollaborationBanner/>
       </div>
     </main>
   )

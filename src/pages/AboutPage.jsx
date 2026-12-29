@@ -1,15 +1,19 @@
 import "../styles/about.css";
 import hands from "../assets/hands.png";
-import GiftIcon from "../assets/icon_gift.png";
 import Leaf from "../assets/svg_icons/leaf.svg";
-import logo from '../assets/logo-main.png'
 import shieldIcon from "../assets/svg_icons/shield-check.svg"
 import idea from "../assets/svg_icons/idea.svg"
 import CollaborationBanner from "../components/banners/CollaborationBanner";
+import SEO from '../components/seo/SEO.jsx'
 
 export default function About() {
   return (
     <section className="about-section">
+      <SEO
+        title="O nama – Ručni rad sa ljubavlju"
+        description="Upoznajte Mohair Studio, priču o ljubavi prema pletenju, heklanju i prirodnim materijalima. Stvaramo unikatne proizvode sa pažnjom i ljubavlju."
+      />
+
       <div className="about-inner">
         <div className="about-text">
           <div className="small-title">
@@ -48,14 +52,14 @@ export default function About() {
         </div>
 
         <div className="about-photo">
-          <img src="/images/about-handmade.png" alt="Ručni rad sa ljubavlju" />
+          <img src="/images/about-handmade.png" alt="Ručni rad sa ljubavlju"/>
         </div>
       </div>
 
       <div className="features">
         <div className="feature">
           <div className="feature-icon">
-            <img src={hands} alt="rucni rad" />
+            <img src={hands} alt="rucni rad"/>
           </div>
           <div>
             <h3>RUČNI RAD</h3>
@@ -64,7 +68,7 @@ export default function About() {
         </div>
 
         <div className="feature">
-          <div className="feature-icon"><img src={Leaf} alt="prirodni materijali" /></div>
+          <div className="feature-icon"><img src={Leaf} alt="prirodni materijali"/></div>
           <div>
             <h3>PRIRODNI MATERIJALI</h3>
             <p>Pamuk & vuna</p>
@@ -72,7 +76,7 @@ export default function About() {
         </div>
 
         <div className="feature">
-          <div className="feature-icon"><img src={shieldIcon} alt="bezbedno" /></div>
+          <div className="feature-icon"><img src={shieldIcon} alt="bezbedno"/></div>
           <div>
             <h3>SIGURNO ZA NAJMLAĐE</h3>
             <p>Bezbedni materijali</p>
@@ -80,7 +84,7 @@ export default function About() {
         </div>
 
         <div className="feature">
-          <div className="feature-icon"><img src={idea} alt="izrada po zelji" /></div>
+          <div className="feature-icon"><img src={idea} alt="izrada po zelji"/></div>
           <div>
             <h3>IZRADA PO ŽELJI</h3>
             <p>Vaša ideja, naša izrada</p>
@@ -88,7 +92,7 @@ export default function About() {
         </div>
       </div>
 
-      <CollaborationBanner />
+      <CollaborationBanner/>
     </section>
   );
 }

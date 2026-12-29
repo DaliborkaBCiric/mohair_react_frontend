@@ -1,16 +1,18 @@
-import { useMemo, useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { useAppData } from '../context/AppDataContext'
+import {useMemo, useState, useEffect} from 'react'
+import {useSearchParams} from 'react-router-dom'
+import {useAppData} from '../context/AppDataContext'
 import "../styles/shop.css"
 import ProductGrid from '../components/product/ProductGrid.jsx'
+import SEO from '../components/seo/SEO.jsx'
 import allIcon from '../assets/all_categories.png'
 import amigurumiIcon from '../assets/amigurumi_icon.png'
 import blanketIcon from '../assets/blanket_icon.png'
 import setIcon from '../assets/set_icon.png'
 import socksIcon from '../assets/socks_icon.png'
 import clothesIcon from '../assets/clothes_icon.png'
-import { SlidersHorizontal } from "lucide-react"
+import {SlidersHorizontal} from "lucide-react"
 import CollaborationBanner from '../components/banners/CollaborationBanner.jsx'
+import LoadingPage from "../components/ui/LoadingPage.jsx";
 
 function slugify(value) {
   return String(value || '')
@@ -40,10 +42,22 @@ function getCategoryIcon(icon) {
 }
 
 export default function ShopPage() {
-  const { products, categories, loading } = useAppData()
+  const {products, categories, loading} = useAppData()
 
   const [searchParams, setSearchParams] = useSearchParams()
   const selectedCategory = searchParams.get('category') || ''
+
+  const activeCategory = selectedCategory
+    ? categories.find(c => getCategorySlug(c) === selectedCategory)
+    : null
+
+  const seoTitle = activeCategory
+    ? activeCategory.name
+    : 'Prodavnica ručno pletenih proizvoda'
+
+  const seoDescription = activeCategory
+    ? `Istražite Mohair Studio kolekciju – ${activeCategory.name}. Pažljivo izrađeni proizvodi od odabranih materijala.`
+    : 'Otkrijte ručno pletenu odeću, amigurumi igračke, ćebad, vunene čarape i poklon setove u Mohair Studio prodavnici.'
 
   const [maxPrice, setMaxPrice] = useState(8000)
   const [selectedMaterials, setSelectedMaterials] = useState([])
@@ -123,11 +137,23 @@ export default function ShopPage() {
   }, [products])
 
   if (loading) {
-    return <p>Učitavanje...</p>
+    return (
+      <>
+        <SEO
+          title={seoTitle}
+          description={seoDescription}
+        />
+        <LoadingPage />
+      </>
+    )
   }
 
   return (
     <>
+      <SEO
+        title={seoTitle}
+        description={seoDescription}
+      />
       <section className="shop-header">
         <div className="shop-header__intro">
           <h1>Prodavnica</h1>
@@ -144,7 +170,7 @@ export default function ShopPage() {
             onClick={() => setSearchParams({})}
           >
             <span className="shop-category__icon">
-              <img width="80px" src={allIcon} alt="Sve kategorije" />
+              <img width="80px" src={allIcon} alt="Sve kategorije"/>
             </span>
             <span>Svi proizvodi</span>
           </button>
@@ -154,10 +180,10 @@ export default function ShopPage() {
               type="button"
               key={c.id}
               className={`shop-category ${selectedCategory === getCategorySlug(c) ? 'active' : ''}`}
-              onClick={() => setSearchParams({ category: getCategorySlug(c) })}
+              onClick={() => setSearchParams({category: getCategorySlug(c)})}
             >
               <span className="shop-category__icon">
-                <img width="60px" src={getCategoryIcon(c.icon)} alt={c.name} />
+                <img width="60px" src={getCategoryIcon(c.icon)} alt={c.name}/>
               </span>
               <span>{c.name}</span>
             </button>
@@ -171,7 +197,7 @@ export default function ShopPage() {
             className="btn-soft"
             onClick={() => setFiltersOpen(true)}
           >
-            <SlidersHorizontal /> Filteri
+            <SlidersHorizontal/> Filteri
           </button>
 
           <div className="shop-toolbar">
@@ -213,7 +239,7 @@ export default function ShopPage() {
 
               <ul className="category-list">
                 {[
-                  { id: 0, name: 'Svi proizvodi' },
+                  {id: 0, name: 'Svi proizvodi'},
                   ...categories
                 ].map(cat => {
                   const count =
@@ -236,7 +262,7 @@ export default function ShopPage() {
                           if (cat.id === 0) {
                             setSearchParams({})
                           } else {
-                            setSearchParams({ category: getCategorySlug(cat) })
+                            setSearchParams({category: getCategorySlug(cat)})
                           }
 
                           closeFilters()
@@ -290,10 +316,10 @@ export default function ShopPage() {
               ))}
             </section>
 
-            <CollaborationBanner />
+            <CollaborationBanner/>
           </aside>
 
-          <ProductGrid products={filtered} />
+          <ProductGrid products={filtered}/>
         </div>
       </section>
     </>
