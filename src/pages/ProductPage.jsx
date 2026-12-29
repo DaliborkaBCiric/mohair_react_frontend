@@ -1,4 +1,4 @@
-import {useMemo, useState, useEffect} from 'react'
+import {useMemo, useState, useEffect, useRef} from 'react'
 import {useParams, Link} from 'react-router-dom'
 import {
   ShoppingBag,
@@ -35,6 +35,8 @@ export default function ProductPage() {
   const [selectedImage, setSelectedImage] = useState(null)
   const [quantity, setQuantity] = useState(1)
   const [activeTab, setActiveTab] = useState('opis')
+
+  const zoomDialogRef = useRef(null)
 
   const cachedProduct = useMemo(() => {
     return products.find(
@@ -141,6 +143,14 @@ export default function ProductPage() {
   )
 
   const images = product.images || []
+  const mainImage =
+    images.find(image => image.is_main) ||
+    images[0] ||
+    null
+
+  const displayedImage =
+    images.find(image => image.id === selectedImage?.id) ||
+    mainImage
 
   const tabs = [
     {
@@ -241,7 +251,7 @@ export default function ProductPage() {
                 <button
                   key={image.id}
                   type="button"
-                  className={`thumbnail-btn ${selectedImage?.id === image.id ? 'active' : ''}`}
+                  className={`thumbnail-btn ${displayedImage?.id === image.id ? 'active' : ''}`}
                   onClick={() => setSelectedImage(image)}
                 >
                   <img
@@ -253,14 +263,20 @@ export default function ProductPage() {
             </div>
 
             <div className="product-main-image">
-              {selectedImage && (
+              {displayedImage && (
                 <img
-                  src={selectedImage.image_path}
-                  alt={selectedImage.alt_text || product.name}
+                  src={displayedImage.image_path}
+                  alt={displayedImage.alt_text || product.name}
                 />
               )}
 
-              <button className="zoom-btn" type="button">
+              <button
+                className="zoom-btn"
+                type="button"
+                aria-label="Uvećaj fotografiju"
+                disabled={!displayedImage}
+                onClick={() => zoomDialogRef.current?.showModal()}
+              >
                 <Search size={18}/>
               </button>
             </div>
@@ -456,6 +472,32 @@ export default function ProductPage() {
           </div>
         )}
       </main>
+      <dialog
+        ref={zoomDialogRef}
+        className="product-zoom-dialog"
+        aria-label="Uvećana fotografija proizvoda"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) {
+            zoomDialogRef.current?.close()
+          }
+        }}
+      >
+        <button
+          type="button"
+          className="product-zoom-close"
+          aria-label="Zatvori fotografiju"
+          onClick={() => zoomDialogRef.current?.close()}
+        >
+          ×
+        </button>
+
+        {displayedImage && (
+          <img
+            src={displayedImage.image_path}
+            alt={displayedImage.alt_text || product.name}
+          />
+        )}
+      </dialog>
     </>
   )
 }
