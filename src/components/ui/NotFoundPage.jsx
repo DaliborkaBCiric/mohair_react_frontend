@@ -15,14 +15,8 @@ export default function NotFoundPage({
       />
 
       <div className="not-found-content">
-        <span className="not-found-brand">
-          Mohair Studio
-        </span>
-
         <div className="not-found-code">404</div>
-
         <h1>{title}</h1>
-
         <div className="not-found-divider">
           ♡
         </div>
