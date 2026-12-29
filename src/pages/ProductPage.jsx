@@ -16,6 +16,7 @@ import {useAppData} from '../context/AppDataContext'
 import {useCart} from '../context/CartContext.jsx'
 import SEO from '../components/seo/SEO.jsx'
 import {api} from '../services/api'
+import StructuredData from '../components/seo/StructuredData.jsx'
 import LoadingPage from '../components/ui/LoadingPage.jsx'
 import NotFoundPage from '../components/ui/NotFoundPage.jsx'
 import ErrorPage from '../components/ui/ErrorPage.jsx'
@@ -168,12 +169,62 @@ export default function ProductPage() {
 
   const activeContent = tabs.find((tab) => tab.id === activeTab)
 
+  const productUrl =
+    `https://mohair-studio.rs/proizvod/${encodeURIComponent(product.slug)}`
+
+  const productPrice = Number(
+    product.sale_price || product.price
+  )
+
+  const productCurrency = product.currency || 'RSD'
+
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+
+    '@id': `${productUrl}#product`,
+    name: product.name,
+    description: product.short_description || product.description || undefined,
+    url: productUrl,
+
+    image: (product.images || [])
+      .filter(image => image.image_path)
+      .map(image =>
+        new URL(image.image_path, productUrl).href
+      ),
+
+    sku: product.sku || undefined,
+    material: product.material?.name || undefined,
+    color: product.color || undefined,
+    category: category?.name || undefined,
+
+    brand: {
+      '@type': 'Brand',
+      name: 'Mohair Studio'
+    },
+
+    offers: {
+      '@type': 'Offer',
+      url: productUrl,
+      priceCurrency: productCurrency,
+      price: productPrice,
+      availability: product.stock_quantity > 0 && product.is_available !== false
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/OutOfStock',
+
+      itemCondition: 'https://schema.org/NewCondition'
+    }
+  }
+
   return (
     <>
       <SEO
         title={seoTitle}
         description={seoDescription}
       />
+      {Number.isFinite(productPrice) && productPrice > 0 && (
+        <StructuredData data={productSchema}/>
+      )}
       <nav className="breadcrumb">
         <Link to="/">Početna</Link>
         <span className="breadcrumb-separator">›</span>
@@ -223,7 +274,7 @@ export default function ProductPage() {
             <h1>{product.name}</h1>
 
             <p className="product-price">
-              {Number(product.price).toLocaleString('sr-RS')} RSD
+              {productPrice.toLocaleString('sr-RS')} {productCurrency}
             </p>
 
             <div className="product-line"/>
