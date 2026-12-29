@@ -1,5 +1,5 @@
-import { useMemo, useState, useEffect } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import {useMemo, useState, useEffect} from 'react'
+import {useParams, Link} from 'react-router-dom'
 import {
   ShoppingBag,
   Search,
@@ -12,16 +12,22 @@ import {
   HandHeart,
   RulerDimensionLine
 } from 'lucide-react'
-import { useAppData } from '../context/AppDataContext'
-import { useCart } from '../context/CartContext.jsx'
+import {useAppData} from '../context/AppDataContext'
+import {useCart} from '../context/CartContext.jsx'
 import SEO from '../components/seo/SEO.jsx'
+import {api} from '../services/api'
+import LoadingPage from '../components/ui/LoadingPage.jsx'
+import NotFoundPage from '../components/ui/NotFoundPage.jsx'
+import ErrorPage from '../components/ui/ErrorPage.jsx'
 import "../styles/product.css"
 import yarnHart from '../assets/yarn-heart.png'
 
 export default function ProductPage() {
-  const { slug } = useParams()
-  const { addToCart } = useCart()
-  const { products, categories, loading, getMaterialBySlug } = useAppData()
+  const {slug} = useParams()
+  const {addToCart} = useCart()
+  const {products, categories, loading, getMaterialBySlug} = useAppData()
+  const [productResult, setProductResult] = useState(null)
+  const [retryCount, setRetryCount] = useState(0)
 
   const [materialDetail, setMaterialDetail] = useState(null)
   const [showMessage, setShowMessage] = useState(false)
@@ -29,36 +35,58 @@ export default function ProductPage() {
   const [quantity, setQuantity] = useState(1)
   const [activeTab, setActiveTab] = useState('opis')
 
-  const product = useMemo(() => {
-    return products.find((item) => item.slug === slug) || null
+  const cachedProduct = useMemo(() => {
+    return products.find(
+      item => item.slug === slug
+    ) || null
   }, [products, slug])
 
-  useEffect(() => {
-    async function loadMaterial() {
-      if (!product?.material?.slug) {
-        setMaterialDetail(null)
-        return
-      }
+  const product = cachedProduct || (
+    productResult?.slug === slug
+      ? productResult.product
+      : null
+  )
 
-      const data = await getMaterialBySlug(product.material.slug)
-      setMaterialDetail(data)
+  useEffect(() => {
+    if (!slug || loading) return
+
+    if (cachedProduct) {
+      setProductResult(null)
+      return
     }
 
-    loadMaterial()
-  }, [product])
+    let ignore = false
 
-  useEffect(() => {
-    if (!product) return
+    async function loadProduct() {
+      setProductResult(null)
 
-    const mainImage =
-      product.images?.find(image => image.is_main) ||
-      product.images?.[0] ||
-      null
+      try {
+        const data = await api.getProduct(slug)
 
-    setSelectedImage(mainImage)
-    setQuantity(1)
-    setActiveTab('opis')
-  }, [product])
+        if (!ignore) {
+          setProductResult({
+            slug,
+            product: data,
+            error: null
+          })
+        }
+      } catch (err) {
+        if (!ignore) {
+          setProductResult({
+            slug,
+            product: null,
+            error: err
+          })
+        }
+      }
+    }
+
+    loadProduct()
+
+    return () => {
+      ignore = true
+    }
+  }, [slug, loading, cachedProduct, retryCount])
 
   function handleAddToCart() {
     addToCart(product, quantity)
@@ -69,13 +97,34 @@ export default function ProductPage() {
     }, 3000)
   }
 
-  if (loading) {
-    return <main className="product-detail-page">Učitavanje proizvoda...</main>
+  if (
+    loading ||
+    (!cachedProduct && productResult?.slug !== slug)
+  ) {
+    return <LoadingPage message="Učitavanje proizvoda..."/>
+  }
+
+  if (!product && productResult?.error?.status === 404) {
+    return (
+      <NotFoundPage
+        title="Proizvod nije pronađen"
+        message="Traženi proizvod više nije dostupan u našoj ponudi."
+      />
+    )
   }
 
   if (!product) {
-    return <main className="product-detail-page">Proizvod nije pronađen.</main>
+    return (
+      <ErrorPage
+        title="Greška pri učitavanju proizvoda"
+        onRetry={() => {
+          setProductResult(null)
+          setRetryCount(prev => prev + 1)
+        }}
+      />
+    )
   }
+
   const seoTitle =
     product.meta_title?.trim() ||
     product.name
@@ -161,7 +210,7 @@ export default function ProductPage() {
               )}
 
               <button className="zoom-btn" type="button">
-                <Search size={18} />
+                <Search size={18}/>
               </button>
             </div>
           </div>
@@ -177,21 +226,21 @@ export default function ProductPage() {
               {Number(product.price).toLocaleString('sr-RS')} RSD
             </p>
 
-            <div className="product-line" />
+            <div className="product-line"/>
 
             <p className="product-description">
               {product.short_description
-                  ?.split(/\r?\n\s*\r?\n/)
-                  .filter(paragraph => paragraph.trim())
-                  .map((paragraph, index) => (
-                      <p key={index}>{paragraph.trim()}</p>
-                  )) || 'Opis proizvoda trenutno nije dostupan.'}
+                ?.split(/\r?\n\s*\r?\n/)
+                .filter(paragraph => paragraph.trim())
+                .map((paragraph, index) => (
+                  <p key={index}>{paragraph.trim()}</p>
+                )) || 'Opis proizvoda trenutno nije dostupan.'}
             </p>
 
             <div className="product-specs">
               <div className="product-spec">
                 <div className="spec-label">
-                  <Leaf size={19} />
+                  <Leaf size={19}/>
                   <span>Materijal:</span>
                 </div>
 
@@ -206,7 +255,7 @@ export default function ProductPage() {
 
               <div className="product-spec">
                 <div className="spec-label">
-                  <Palette size={19} />
+                  <Palette size={19}/>
                   <span>Boja:</span>
                 </div>
                 <strong>{product.color || '—'}</strong>
@@ -214,7 +263,7 @@ export default function ProductPage() {
 
               <div className="product-spec">
                 <div className="spec-label">
-                  <RulerDimensionLine size={19} />
+                  <RulerDimensionLine size={19}/>
                   <span>Veličina:</span>
                 </div>
                 <strong>{product.age_group || '—'}</strong>
@@ -222,7 +271,7 @@ export default function ProductPage() {
 
               <div className="product-spec">
                 <div className="spec-label">
-                  <CheckCircle size={19} />
+                  <CheckCircle size={19}/>
                   <span>Dostupnost:</span>
                 </div>
                 <strong>
@@ -234,7 +283,7 @@ export default function ProductPage() {
 
               <div className="product-spec">
                 <div className="spec-label">
-                  <HandHeart size={19} />
+                  <HandHeart size={19}/>
                   <span>Izrada:</span>
                 </div>
                 <strong>Ručni rad</strong>
@@ -266,7 +315,7 @@ export default function ProductPage() {
                 onClick={handleAddToCart}
                 disabled={product.stock_quantity <= 0}
               >
-                <ShoppingBag size={19} />
+                <ShoppingBag size={19}/>
                 Dodaj u korpu
               </button>
             </div>
@@ -274,7 +323,7 @@ export default function ProductPage() {
             <section className="info-strip">
               <div className="info-item">
                 <div className="info-icon">
-                  <Truck size={26} strokeWidth={1.8} />
+                  <Truck size={26} strokeWidth={1.8}/>
                 </div>
                 <div>
                   <h4>Besplatna dostava</h4>
@@ -284,7 +333,7 @@ export default function ProductPage() {
 
               <div className="info-item">
                 <div className="info-icon">
-                  <Gift size={26} strokeWidth={1.8} />
+                  <Gift size={26} strokeWidth={1.8}/>
                 </div>
                 <div>
                   <h4>Pažljivo pakovanje</h4>
@@ -294,7 +343,7 @@ export default function ProductPage() {
 
               <div className="info-item">
                 <div className="info-icon">
-                  <RefreshCcw size={26} strokeWidth={1.8} />
+                  <RefreshCcw size={26} strokeWidth={1.8}/>
                 </div>
                 <div>
                   <h4>Mogućnost zamene</h4>
@@ -321,22 +370,22 @@ export default function ProductPage() {
 
           <div className="product-info-content">
             {activeTab === 'care' ? (
-                <ul className="product-care-list">
-                  {activeContent?.content
-                      ?.split('.')
-                      .map((item) => item.trim())
-                      .filter(Boolean)
-                      .map((item, index) => (
-                          <li key={index}>{item}.</li>
-                      ))}
-                </ul>
+              <ul className="product-care-list">
+                {activeContent?.content
+                  ?.split('.')
+                  .map((item) => item.trim())
+                  .filter(Boolean)
+                  .map((item, index) => (
+                    <li key={index}>{item}.</li>
+                  ))}
+              </ul>
             ) : (
-                <p>{activeContent?.content}</p>
+              <p>{activeContent?.content}</p>
             )}
 
             <div className="handmade-note">
               <div className="handmade-icon">
-                <img src={yarnHart} alt="" />
+                <img src={yarnHart} alt=""/>
               </div>
 
               <div>

@@ -8,7 +8,9 @@ import instagram from '../assets/svg_icons/instagram.svg'
 import {SITE} from '../confg/config.js'
 import CollaborationBanner from '../components/banners/CollaborationBanner.jsx'
 import SEO from '../components/seo/SEO.jsx'
-import LoadingPage from "../components/ui/LoadingPage.jsx";
+import LoadingPage from '../components/ui/LoadingPage.jsx'
+import NotFoundPage from '../components/ui/NotFoundPage.jsx'
+import ErrorPage from '../components/ui/ErrorPage.jsx'
 
 export default function BlogPost() {
   const {slug} = useParams()
@@ -21,6 +23,9 @@ export default function BlogPost() {
 
   const [post, setPost] = useState(null)
   const [loadingPost, setLoadingPost] = useState(true)
+  const [error, setError] = useState(null)
+  const [loadedSlug, setLoadedSlug] = useState(null)
+  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     if (!slug) return
@@ -30,6 +35,7 @@ export default function BlogPost() {
     async function loadPost() {
       try {
         setLoadingPost(true)
+        setError(null)
         setPost(null)
 
         const postData = await api.getBlogPost(slug)
@@ -37,13 +43,14 @@ export default function BlogPost() {
         if (!ignore) {
           setPost(postData)
         }
-      } catch (error) {
+      } catch (err) {
         if (!ignore) {
-          console.error(error)
+          setError(err)
           setPost(null)
         }
       } finally {
         if (!ignore) {
+          setLoadedSlug(slug)
           setLoadingPost(false)
         }
       }
@@ -54,22 +61,35 @@ export default function BlogPost() {
     return () => {
       ignore = true
     }
-  }, [slug])
+  }, [slug, retryCount])
 
   const filteredLatestPosts = useMemo(() => {
     return latestPosts.filter((p) => p.slug !== slug)
   }, [latestPosts, slug])
 
-  if (
-    loading ||
-    loadingPost ||
-    (post && post.slug !== slug)
-  ) {
-    return <LoadingPage />
+  if (loading || loadingPost || loadedSlug !== slug) {
+    return <LoadingPage message="Učitavanje članka..."/>
   }
 
-  if (!post) {
-    return <p>Post nije pronađen.</p>
+  if (error?.status === 404) {
+    return (
+      <NotFoundPage
+        title="Članak nije pronađen"
+        message="Traženi članak više nije dostupan na Mohair Studio blogu."
+      />
+    )
+  }
+
+  if (error || !post) {
+    return (
+      <ErrorPage
+        title="Greška pri učitavanju članka"
+        onRetry={() => {
+          setLoadingPost(true)
+          setRetryCount(prev => prev + 1)
+        }}
+      />
+    )
   }
 
   const seoTitle =

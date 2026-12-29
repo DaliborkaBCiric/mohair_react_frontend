@@ -1,7 +1,9 @@
-import { Routes, Route } from 'react-router-dom'
+import {Routes, Route} from 'react-router-dom'
 import ComingSoonPage from './pages/ComingSoonPage'
 import MainLayout from './components/layout/MainLayout.jsx'
 import LoadingPage from './components/ui/LoadingPage.jsx'
+import NotFoundPage from './components/ui/NotFoundPage.jsx'
+import SEO from './components/seo/SEO.jsx'
 import HomePage from './pages/HomePage.jsx'
 import ShopPage from './pages/ShopPage.jsx'
 import ProductPage from './pages/ProductPage.jsx'
@@ -16,11 +18,17 @@ import OrderSuccess from './pages/OrderSuccess.jsx'
 import StaticPage from './pages/StaticPage.jsx'
 import MaterialsPage from './pages/MaterialsPage.jsx'
 import MaterialDetailPage from './pages/MaterialDetailPage.jsx'
-import { useState, useEffect } from 'react'
-import { api } from './services/api'
+import {useState, useEffect} from 'react'
+import {api} from './services/api'
 
 export default function App() {
   const [comingSoon, setComingSoon] = useState(null)
+  const STATIC_PAGES = [
+    'politika-privatnosti',
+    'uslovi-koriscenja',
+    'dostava-i-placanje',
+    'povrat-i-zamena'
+  ]
 
   useEffect(() => {
     let active = true
@@ -49,30 +57,61 @@ export default function App() {
   }, [])
 
   if (comingSoon === null) {
-    return <LoadingPage />
+    return <LoadingPage/>
   }
 
   if (comingSoon) {
-    return <ComingSoonPage />
+    return <ComingSoonPage/>
   }
 
   return (
     <MainLayout>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/prodavnica" element={<ShopPage />} />
-        <Route path="/proizvod/:slug" element={<ProductPage />} />
-        <Route path="/o-nama" element={<AboutPage />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route path="/blog/:slug" element={<BlogPostPage />} />
-        <Route path="/kontakt" element={<ContactPage />} />
-        <Route path="/korpa" element={<CartPage />} />
-        <Route path="/porucivanje" element={<Checkout />} />
-        <Route path="/uspesna-kupovina" element={<OrderSuccess />} />
-        <Route path="/saradnja" element={<Collaborate />} />
-        <Route path="/:slug" element={<StaticPage />} />
-        <Route path="/materijali" element={<MaterialsPage />} />
-        <Route path="/materijal/:slug" element={<MaterialDetailPage />} />
+        <Route path="/" element={<HomePage/>}/>
+        <Route path="/prodavnica" element={<ShopPage/>}/>
+        <Route path="/proizvod/:slug" element={<ProductPage/>}/>
+        <Route path="/o-nama" element={<AboutPage/>}/>
+        <Route path="/blog" element={<BlogPage/>}/>
+        <Route path="/blog/:slug" element={<BlogPostPage/>}/>
+        <Route path="/kontakt" element={<ContactPage/>}/>
+        <Route
+          path="/korpa"
+          element={
+            <>
+              <SEO title="Korpa" noIndex/>
+              <CartPage/>
+            </>
+          }
+        />
+        <Route
+          path="/porucivanje"
+          element={
+            <>
+              <SEO title="Poručivanje" noIndex/>
+              <Checkout/>
+            </>
+          }
+        />
+        <Route
+          path="/uspesna-kupovina"
+          element={
+            <>
+              <SEO title="Uspešna kupovina" noIndex/>
+              <OrderSuccess/>
+            </>
+          }
+        />
+        <Route path="/saradnja" element={<Collaborate/>}/>
+        {STATIC_PAGES.map(slug => (
+          <Route
+            key={slug}
+            path={`/${slug}`}
+            element={<StaticPage slug={slug}/>}
+          />
+        ))}
+        <Route path="/materijali" element={<MaterialsPage/>}/>
+        <Route path="/materijal/:slug" element={<MaterialDetailPage/>}/>
+        <Route path="*" element={<NotFoundPage/>}/>
       </Routes>
     </MainLayout>
   )

@@ -1,0 +1,88 @@
+.not-found-page {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: #fffaf7;
+}
+
+.not-found-content {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.not-found-brand {
+  color: #d99c9a;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.not-found-code {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(90px, 15vw, 140px);
+  line-height: 1.2;
+  font-weight: 400;
+  color: #d99c9a;
+}
+
+.not-found-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 500;
+  color: #6b5149;
+  margin: 10px 0;
+}
+
+.not-found-divider {
+  color: #d99c9a;
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.not-found-content p {
+  color: #927b74;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.not-found-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.not-found-primary,
+.not-found-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 25px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.not-found-primary {
+  background: #d99c9a;
+  color: white;
+  border: 1px solid #d99c9a;
+}
+
+.not-found-primary:hover {
+  background: #c58a88;
+}
+
+.not-found-secondary {
+  border: 1px solid #d99c9a;
+  color: #6b5149;
+}
+
+.not-found-secondary:hover {
+  background: #faeeeb;
+}

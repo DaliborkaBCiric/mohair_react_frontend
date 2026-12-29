@@ -4,12 +4,18 @@ import * as Icons from 'lucide-react'
 import {api} from '../services/api'
 import SEO from '../components/seo/SEO.jsx'
 import '../styles/material-detail.css'
-import LoadingPage from "../components/ui/LoadingPage.jsx";
+import LoadingPage from '../components/ui/LoadingPage.jsx'
+import NotFoundPage from '../components/ui/NotFoundPage.jsx'
+import ErrorPage from '../components/ui/ErrorPage.jsx'
 
 export default function MaterialDetailPage() {
   const {slug} = useParams()
+
   const [material, setMaterial] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [loadedSlug, setLoadedSlug] = useState(null)
+  const [retryCount, setRetryCount] = useState(0)
 
   const careItems = material?.care_instructions
     ? material.care_instructions
@@ -26,11 +32,14 @@ export default function MaterialDetailPage() {
     : []
 
   useEffect(() => {
+    if (!slug) return
+
     let ignore = false
 
     async function loadMaterial() {
       try {
         setLoading(true)
+        setError(null)
         setMaterial(null)
 
         const data = await api.getMaterial(slug)
@@ -38,16 +47,14 @@ export default function MaterialDetailPage() {
         if (!ignore) {
           setMaterial(data)
         }
-      } catch (error) {
+      } catch (err) {
         if (!ignore) {
-          console.error(
-            'Greška pri učitavanju materijala:',
-            error
-          )
+          setError(err)
           setMaterial(null)
         }
       } finally {
         if (!ignore) {
+          setLoadedSlug(slug)
           setLoading(false)
         }
       }
@@ -58,12 +65,32 @@ export default function MaterialDetailPage() {
     return () => {
       ignore = true
     }
-  }, [slug])
+  }, [slug, retryCount])
 
-  if (loading || (material && material.slug !== slug)) {
-    return <LoadingPage />
+  if (loading || loadedSlug !== slug) {
+    return <LoadingPage message="Učitavanje materijala..."/>
   }
-  if (!material) return <LoadingPage />
+
+  if (error?.status === 404) {
+    return (
+      <NotFoundPage
+        title="Materijal nije pronađen"
+        message="Traženi materijal više nije dostupan na Mohair Studio sajtu."
+      />
+    )
+  }
+
+  if (error || !material) {
+    return (
+      <ErrorPage
+        title="Greška pri učitavanju materijala"
+        onRetry={() => {
+          setLoading(true)
+          setRetryCount(prev => prev + 1)
+        }}
+      />
+    )
+  }
 
   const seoTitle =
     material.meta_title?.trim() ||

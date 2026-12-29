@@ -1,0 +1,81 @@
+.error-page {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: #fffaf7;
+}
+
+.error-page-content {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.error-page-icon {
+  color: #d99c9a;
+  margin-bottom: 20px;
+}
+
+.error-page-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 500;
+  color: #6b5149;
+  margin: 10px 0;
+}
+
+.error-page-divider {
+  color: #d99c9a;
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.error-page-content p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #927b74;
+  margin-bottom: 30px;
+}
+
+.error-page-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.error-page-primary,
+.error-page-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 25px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.error-page-primary {
+  background: #d99c9a;
+  border: 1px solid #d99c9a;
+  color: white;
+}
+
+.error-page-primary:hover {
+  background: #c58a88;
+}
+
+.error-page-secondary {
+  border: 1px solid #d99c9a;
+  color: #6b5149;
+}
+
+.error-page-secondary:hover {
+  background: #faeeeb;
+}
