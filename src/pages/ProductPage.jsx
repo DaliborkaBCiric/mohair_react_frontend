@@ -1,5 +1,16 @@
 import {useMemo, useState, useEffect, useRef} from 'react'
 import {useParams, Link} from 'react-router-dom'
+import {Swiper, SwiperSlide} from 'swiper/react'
+import {
+  Navigation,
+  Pagination,
+  Keyboard,
+  A11y
+} from 'swiper/modules'
+
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
 import {
   ShoppingBag,
   Search,
@@ -29,6 +40,8 @@ export default function ProductPage() {
   const {products, categories, loading, getMaterialBySlug} = useAppData()
   const [productResult, setProductResult] = useState(null)
   const [retryCount, setRetryCount] = useState(0)
+  const [zoomOpen, setZoomOpen] = useState(false)
+  const [zoomStartIndex, setZoomStartIndex] = useState(0)
 
   const [materialDetail, setMaterialDetail] = useState(null)
   const [showMessage, setShowMessage] = useState(false)
@@ -151,6 +164,19 @@ export default function ProductPage() {
   const displayedImage =
     images.find(image => image.id === selectedImage?.id) ||
     mainImage
+
+  function openZoomGallery() {
+    if (!displayedImage || !zoomDialogRef.current) return
+
+    const index = images.findIndex(
+      image => image.id === displayedImage.id
+    )
+
+    setZoomStartIndex(Math.max(0, index))
+
+    zoomDialogRef.current.showModal()
+    setZoomOpen(true)
+  }
 
   const tabs = [
     {
@@ -275,7 +301,7 @@ export default function ProductPage() {
                 type="button"
                 aria-label="Uvećaj fotografiju"
                 disabled={!displayedImage}
-                onClick={() => zoomDialogRef.current?.showModal()}
+                onClick={openZoomGallery}
               >
                 <Search size={18}/>
               </button>
@@ -475,7 +501,8 @@ export default function ProductPage() {
       <dialog
         ref={zoomDialogRef}
         className="product-zoom-dialog"
-        aria-label="Uvećana fotografija proizvoda"
+        aria-label="Galerija fotografija proizvoda"
+        onClose={() => setZoomOpen(false)}
         onClick={(e) => {
           if (e.target === e.currentTarget) {
             zoomDialogRef.current?.close()
@@ -485,17 +512,40 @@ export default function ProductPage() {
         <button
           type="button"
           className="product-zoom-close"
-          aria-label="Zatvori fotografiju"
+          aria-label="Zatvori galeriju"
           onClick={() => zoomDialogRef.current?.close()}
         >
           ×
         </button>
 
-        {displayedImage && (
-          <img
-            src={displayedImage.image_path}
-            alt={displayedImage.alt_text || product.name}
-          />
+        {zoomOpen && (
+          <Swiper
+            className="product-zoom-swiper"
+            modules={[Navigation, Pagination, Keyboard, A11y]}
+            initialSlide={zoomStartIndex}
+            slidesPerView={1}
+            navigation={images.length > 1}
+            pagination={{
+              type: 'fraction'
+            }}
+            keyboard={{enabled: true}}
+            onSlideChange={(swiper) => {
+              const image = images[swiper.activeIndex]
+
+              if (image) {
+                setSelectedImage(image)
+              }
+            }}
+          >
+            {images.map(image => (
+              <SwiperSlide key={image.id}>
+                <img
+                  src={image.image_path}
+                  alt={image.alt_text || product.name}
+                />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         )}
       </dialog>
     </>

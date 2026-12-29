@@ -498,6 +498,53 @@
   cursor: pointer;
 }
 
+.product-zoom-dialog {
+  width: 94vw;
+  height: 94dvh;
+  background: #1c1918;
+}
+
+.product-zoom-swiper {
+  width: 100%;
+  height: 100%;
+
+  --swiper-navigation-color: #ffffff;
+  --swiper-navigation-size: 26px;
+  --swiper-pagination-color: #ffffff;
+}
+
+.product-zoom-swiper .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-zoom-swiper .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-zoom-swiper .swiper-pagination {
+  color: white;
+  font-size: 14px;
+  padding-bottom: 10px;
+}
+
+.product-zoom-close {
+  z-index: 20;
+}
+
+@media (max-width: 768px) {
+  .product-zoom-dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+
 @media (max-width: 850px) {
   .product-info-panel {
     padding: 18px;
