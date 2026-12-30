@@ -493,7 +493,7 @@ export default function ProductPage() {
               </div>
 
               <div>
-                <h4>Ručni rad sa ljubavlju</h4>
+                <h4>Ručni rad s ljubavlju</h4>
                 <p>
                   Svaki komad je pažljivo i s ljubavlju napravljen u našem ateljeu.
                   Hvala što podržavate ručni rad. ♡

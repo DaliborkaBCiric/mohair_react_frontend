@@ -90,7 +90,7 @@ export default function HomePage() {
               <span className="eyebrow">RUČNO RAĐENO <img src={heartIcon} alt="Icon-heart"/></span>
             </div>
             <h1>
-              Sa ljubavlju.
+              S ljubavlju.
               <span>Za najdraže.</span>
             </h1>
             <p>
@@ -107,7 +107,7 @@ export default function HomePage() {
           <div className="benefit-item">
             <img src={HeartIcon} alt=""/>
             <b>RUČNI RAD</b>
-            <span>Sa ljubavlju</span>
+            <span>S ljubavlju</span>
           </div>
 
           <div className="benefit-item">
@@ -222,7 +222,7 @@ export default function HomePage() {
           </div>
 
           <div className="promo-content">
-            <h3>RUČNI RAD SA LJUBAVLJU</h3>
+            <h3>RUČNI RAD S LJUBAVLJU</h3>
 
             <p>
               Svaki komad je unikatan i nastao

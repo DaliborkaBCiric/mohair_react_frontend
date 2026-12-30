@@ -65,7 +65,7 @@ export default function Footer() {
         <div className="footer-about">
           <p>
             Kreiramo unikatne, ručno rađene proizvode od prirodnih materijala
-            sa ljubavlju prema detaljima i vama.
+            s ljubavlju prema detaljima i vama.
           </p>
 
           <div className="footer-social">

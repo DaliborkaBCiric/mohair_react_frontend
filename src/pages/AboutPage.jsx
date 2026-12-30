@@ -10,7 +10,7 @@ export default function About() {
   return (
     <section className="about-section">
       <SEO
-        title="O nama – Ručni rad sa ljubavlju"
+        title="O nama – Ručni rad s ljubavlju"
         description="Upoznajte Mohair Studio, priču o ljubavi prema pletenju, heklanju i prirodnim materijalima. Stvaramo unikatne proizvode sa pažnjom i ljubavlju."
       />
 
@@ -22,7 +22,7 @@ export default function About() {
             <span></span>
           </div>
 
-          <h1>Ručni rad sa ljubavlju</h1>
+          <h1>Ručni rad s ljubavlju</h1>
 
           <div className="heart-line">
             <span></span>
@@ -52,7 +52,7 @@ export default function About() {
         </div>
 
         <div className="about-photo">
-          <img src="/images/about-handmade.png" alt="Ručni rad sa ljubavlju"/>
+          <img src="/images/about-handmade.png" alt="Ručni rad s ljubavlju"/>
         </div>
       </div>
 
@@ -63,7 +63,7 @@ export default function About() {
           </div>
           <div>
             <h3>RUČNI RAD</h3>
-            <p>Sa ljubavlju</p>
+            <p>S ljubavlju</p>
           </div>
         </div>
 

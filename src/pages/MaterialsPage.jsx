@@ -108,7 +108,7 @@ export default function MaterialsPage() {
           <p>
             Biramo samo materijale koje bismo koristili za svoje najdraže.
             <br/>
-            Zato su svi naši proizvodi nežni, bezbedni i napravljeni sa ljubavlju.
+            Zato su svi naši proizvodi nežni, bezbedni i napravljeni s ljubavlju.
           </p>
         </div>
 
