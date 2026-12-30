@@ -8,6 +8,8 @@ import instagram from '../assets/svg_icons/instagram.svg'
 import {SITE} from '../confg/config.js'
 import CollaborationBanner from '../components/banners/CollaborationBanner.jsx'
 import SEO from '../components/seo/SEO.jsx'
+import BreadcrumbSchema from '../components/seo/BreadcrumbSchema.jsx'
+import BlogPostingSchema from '../components/seo/BlogPostingSchema.jsx'
 import LoadingPage from '../components/ui/LoadingPage.jsx'
 import NotFoundPage from '../components/ui/NotFoundPage.jsx'
 import ErrorPage from '../components/ui/ErrorPage.jsx'
@@ -107,6 +109,17 @@ export default function BlogPost() {
       <SEO
         title={seoTitle}
         description={seoDescription}
+      />
+      <BlogPostingSchema post={post} />
+      <BreadcrumbSchema
+        items={[
+          {name: 'Početna', path: '/'},
+          {name: 'Blog', path: '/blog'},
+          {
+            name: post.title,
+            path: `/blog/${post.slug}`
+          }
+        ]}
       />
       <div className="blog-post-container">
         <div className="blog-post-layout">

@@ -3,6 +3,7 @@ import {Link, useParams} from 'react-router-dom'
 import * as Icons from 'lucide-react'
 import {api} from '../services/api'
 import SEO from '../components/seo/SEO.jsx'
+import BreadcrumbSchema from '../components/seo/BreadcrumbSchema.jsx'
 import '../styles/material-detail.css'
 import LoadingPage from '../components/ui/LoadingPage.jsx'
 import NotFoundPage from '../components/ui/NotFoundPage.jsx'
@@ -107,6 +108,16 @@ export default function MaterialDetailPage() {
       <SEO
         title={seoTitle}
         description={seoDescription}
+      />
+      <BreadcrumbSchema
+        items={[
+          {name: 'Početna', path: '/'},
+          {name: 'Materijali', path: '/materijali'},
+          {
+            name: material.name,
+            path: `/materijal/${material.slug}`
+          }
+        ]}
       />
       <section className="material-detail container">
         <nav className="material-breadcrumb">

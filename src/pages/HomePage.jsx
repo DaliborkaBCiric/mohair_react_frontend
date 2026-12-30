@@ -11,6 +11,8 @@ import GiftIcon from "../assets/icon_gift.png";
 import Leaf from "../assets/icon_leaf.png";
 import TruckIcon from "../assets/icon_truck.png";
 import CollaborationBanner from '../components/banners/CollaborationBanner.jsx'
+import OrganizationSchema from '../components/seo/OrganizationSchema.jsx'
+import WebSiteSchema from '../components/seo/WebSiteSchema.jsx'
 
 export default function HomePage() {
 
@@ -79,6 +81,8 @@ export default function HomePage() {
         title="Mohair Studio | Ručno pleteni proizvodi"
         description="Otkrijte ručno pletenu odeću, igračke, ćebad i poklon setove od prirodnih materijala. Unikatni proizvodi izrađeni sa ljubavlju i pažnjom."
       />
+      <OrganizationSchema />
+      <WebSiteSchema />
       <section className="hero">
         <div className="container hero-content">
           <div className="hero-text">

@@ -25,9 +25,10 @@ import {
 } from 'lucide-react'
 import {useAppData} from '../context/AppDataContext'
 import {useCart} from '../context/CartContext.jsx'
-import SEO from '../components/seo/SEO.jsx'
 import {api} from '../services/api'
+import SEO from '../components/seo/SEO.jsx'
 import StructuredData from '../components/seo/StructuredData.jsx'
+import BreadcrumbSchema from '../components/seo/BreadcrumbSchema.jsx'
 import LoadingPage from '../components/ui/LoadingPage.jsx'
 import NotFoundPage from '../components/ui/NotFoundPage.jsx'
 import ErrorPage from '../components/ui/ErrorPage.jsx'
@@ -261,6 +262,16 @@ export default function ProductPage() {
       {Number.isFinite(productPrice) && productPrice > 0 && (
         <StructuredData data={productSchema}/>
       )}
+      <BreadcrumbSchema
+        items={[
+          {name: 'Početna', path: '/'},
+          {name: 'Prodavnica', path: '/prodavnica'},
+          {
+            name: product.name,
+            path: `/proizvod/${product.slug}`
+          }
+        ]}
+      />
       <nav className="breadcrumb">
         <Link to="/">Početna</Link>
         <span className="breadcrumb-separator">›</span>
