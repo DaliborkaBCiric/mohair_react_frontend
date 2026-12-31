@@ -4,7 +4,7 @@
 	border-radius: 22px;
 	background:
 		linear-gradient(rgba(255, 250, 247, 0.88), rgba(255, 250, 247, 0.92)),
-		url('/images/collaboration-hero.png');
+		url('/images/collaboration-hero.webp');
 	background-size: cover;
 	background-position: center right;
 	text-align: center;
