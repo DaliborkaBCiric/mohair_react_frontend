@@ -8,7 +8,7 @@ import {
 } from 'react-icons/fa'
 import {useAppData} from '../../context/AppDataContext'
 
-import logo from '../../assets/logo-main.png'
+import logo from '../../assets/logo-main.webp'
 import LoadingPage from "../ui/LoadingPage.jsx";
 
 export default function Footer() {

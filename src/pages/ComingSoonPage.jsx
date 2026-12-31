@@ -4,7 +4,7 @@ export default function ComingSoonPage() {
 	return (
 		<main
 			className="coming-soon-page"
-			style={{ backgroundImage: `url(/images/comming-soon.png)` }}
+			style={{ backgroundImage: `url(/images/comming-soon.webp)` }}
 		>
 			<section className="coming-soon-card">
 				<p className="coming-label">COMING SOON</p>

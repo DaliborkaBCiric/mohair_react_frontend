@@ -11,7 +11,7 @@
 			rgba(255, 250, 247, 0.88) 34%,
 			rgba(255, 250, 247, 0.35) 50%,
 			rgba(255, 250, 247, 0) 68%),
-		url('/images/collaboration-hero.png');
+		url('/images/collaboration-hero.webp');
 
 	background-size: cover;
 	background-position: center right;
@@ -289,7 +289,7 @@
 			rgba(255, 250, 247, 0.98) 0%,
 			rgba(255, 250, 247, 0.96) 68%,
 			rgba(255, 250, 247, 0.4) 100%),
-		url('/images/collaboration-process.png');
+		url('/images/collaboration-process.webp');
 	background-size: cover;
 	background-position: center right;
 	background-repeat: no-repeat;
@@ -486,7 +486,7 @@
 		background-image:
 			linear-gradient(rgba(255, 250, 247, 0.92),
 				rgba(255, 250, 247, 0.96)),
-			url('/images/collaboration-hero.png');
+			url('/images/collaboration-hero.webp');
 		background-position: center top;
 		padding: 60px 24px 48px;
 	}
@@ -522,7 +522,7 @@
 		background-image:
 			linear-gradient(rgba(255, 250, 247, 0.95),
 				rgba(255, 250, 247, 0.98)),
-			url('/images/collaboration-process.png');
+			url('/images/collaboration-process.webp');
 		background-position: center right;
 	}
 

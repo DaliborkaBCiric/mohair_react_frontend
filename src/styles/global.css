@@ -165,7 +165,7 @@ button {
   overflow: hidden;
   background-image:
     linear-gradient(90deg, rgba(255, 250, 247, .98) 0%, rgba(255, 250, 247, .94) 24%, rgba(255, 250, 247, .72) 40%, rgba(255, 250, 247, .22) 58%, rgba(255, 250, 247, 0) 78%),
-    url("/src/assets/hero-bg.png");
+    url("/src/assets/hero-bg.webp");
   background-size: cover;
   background-position: center right;
   background-repeat: no-repeat;
@@ -1046,7 +1046,7 @@ h2 {
         rgba(255, 250, 247, .94) 42%,
         rgba(255, 250, 247, .35) 72%,
         rgba(255, 250, 247, .08) 100%),
-      url("/src/assets/hero-bg.png");
+      url("/src/assets/hero-bg.webp");
     background-position: center bottom;
     background-size: cover;
   }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { ShoppingBag, Menu, X, ChevronDown } from 'lucide-react'
-import logo from '../../assets/logo-main.png'
+import logo from '../../assets/logo-main.webp'
 import { useCart } from '../../context/CartContext.jsx'
 
 export default function Header() {

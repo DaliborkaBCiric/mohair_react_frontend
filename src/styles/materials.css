@@ -23,7 +23,7 @@
 			rgba(255, 250, 247, 0.18) 28%,
 			rgba(255, 250, 247, 0.88) 52%,
 			rgba(255, 250, 247, 0.98) 100%),
-		url('/images/materials/materials-hero.png') left center / cover no-repeat;
+		url('/images/materials/materials-hero.webp') left center / cover no-repeat;
 
 	border-bottom: 1px solid rgba(106, 93, 93, 0.12);
 }
@@ -251,7 +251,7 @@
 	min-height: 140px;
 
 	background:
-		url('/images/materials/materials-care-banner.png') center center / cover no-repeat;
+		url('/images/materials/materials-care-banner.webp') center center / cover no-repeat;
 }
 
 .materials-care-image::before {

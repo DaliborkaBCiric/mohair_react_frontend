@@ -278,7 +278,7 @@
 
 .gift-image {
   min-height: 240px;
-  background: url('../assets/gift-box.png') center / cover no-repeat;
+  background: url('../assets/gift-box.webp') center / cover no-repeat;
 }
 
 @media (max-width: 1050px) {

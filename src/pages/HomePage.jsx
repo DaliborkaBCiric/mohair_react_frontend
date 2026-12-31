@@ -5,11 +5,11 @@ import {Mail, Heart, Gift, MoveRight} from 'lucide-react'
 import ProductCarousel from '../components/product/ProductCarousel.jsx'
 import Button from '../components/ui/Button.jsx'
 import SEO from '../components/seo/SEO.jsx'
-import heartIcon from '../assets/heart-icon.png'
-import HeartIcon from "../assets/icon_heart.png";
-import GiftIcon from "../assets/icon_gift.png";
-import Leaf from "../assets/icon_leaf.png";
-import TruckIcon from "../assets/icon_truck.png";
+import heartIcon from '../assets/heart-icon.webp'
+import HeartIcon from "../assets/icon_heart.webp";
+import GiftIcon from "../assets/icon_gift.webp";
+import Leaf from "../assets/icon_leaf.webp";
+import TruckIcon from "../assets/icon_truck.webp";
 import CollaborationBanner from '../components/banners/CollaborationBanner.jsx'
 import OrganizationSchema from '../components/seo/OrganizationSchema.jsx'
 import WebSiteSchema from '../components/seo/WebSiteSchema.jsx'

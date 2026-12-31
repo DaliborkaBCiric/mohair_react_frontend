@@ -33,7 +33,7 @@ import LoadingPage from '../components/ui/LoadingPage.jsx'
 import NotFoundPage from '../components/ui/NotFoundPage.jsx'
 import ErrorPage from '../components/ui/ErrorPage.jsx'
 import "../styles/product.css"
-import yarnHart from '../assets/yarn-heart.png'
+import yarnHart from '../assets/yarn-heart.webp'
 
 export default function ProductPage() {
   const {slug} = useParams()

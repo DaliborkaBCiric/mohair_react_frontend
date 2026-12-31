@@ -6,7 +6,7 @@ import {
   FaInstagram,
   FaPinterestP
 } from 'react-icons/fa'
-import contactToys from '../assets/contact-toys.png'
+import contactToys from '../assets/contact-toys.webp'
 import '../styles/contact.css'
 import CollaborationBanner from '../components/banners/CollaborationBanner.jsx'
 import SEO from '../components/seo/SEO.jsx'

@@ -39,14 +39,14 @@
 	text-align: center;
 	background:
 		linear-gradient(rgba(255, 250, 247, 0.88), rgba(255, 250, 247, 0.88)),
-		url('/images/shop/knit-bg.png') center/cover;
+		url('/images/shop/knit-bg.webp') center/cover;
 	border: 1px solid #f1dada;
 }
 
 .cart-hero.success {
 	background:
 		linear-gradient(rgba(255, 250, 247, 0.9), rgba(255, 250, 247, 0.9)),
-		url('/images/shop/soft-yarn-bg.png') center/cover;
+		url('/images/shop/soft-yarn-bg.webp') center/cover;
 }
 
 .cart-primary-btn {

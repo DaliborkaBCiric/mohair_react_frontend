@@ -4,12 +4,12 @@ import {useAppData} from '../context/AppDataContext'
 import "../styles/shop.css"
 import ProductGrid from '../components/product/ProductGrid.jsx'
 import SEO from '../components/seo/SEO.jsx'
-import allIcon from '../assets/all_categories.png'
-import amigurumiIcon from '../assets/amigurumi_icon.png'
-import blanketIcon from '../assets/blanket_icon.png'
-import setIcon from '../assets/set_icon.png'
-import socksIcon from '../assets/socks_icon.png'
-import clothesIcon from '../assets/clothes_icon.png'
+import allIcon from '../assets/all_categories.webp'
+import amigurumiIcon from '../assets/amigurumi_icon.webp'
+import blanketIcon from '../assets/blanket_icon.webp'
+import setIcon from '../assets/set_icon.webp'
+import socksIcon from '../assets/socks_icon.webp'
+import clothesIcon from '../assets/clothes_icon.webp'
 import {SlidersHorizontal} from "lucide-react"
 import CollaborationBanner from '../components/banners/CollaborationBanner.jsx'
 import LoadingPage from "../components/ui/LoadingPage.jsx";
@@ -30,11 +30,11 @@ function getCategorySlug(category) {
 }
 
 const categoryIconMap = {
-  'amigurumi_icon.png': amigurumiIcon,
-  'blanket_icon.png': blanketIcon,
-  'set_icon.png': setIcon,
-  'socks_icon.png': socksIcon,
-  'clothes_icon.png': clothesIcon,
+  'amigurumi_icon.webp': amigurumiIcon,
+  'blanket_icon.webp': blanketIcon,
+  'set_icon.webp': setIcon,
+  'socks_icon.webp': socksIcon,
+  'clothes_icon.webp': clothesIcon,
 }
 
 function getCategoryIcon(icon) {

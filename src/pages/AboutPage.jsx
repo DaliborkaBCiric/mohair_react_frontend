@@ -1,5 +1,5 @@
 import "../styles/about.css";
-import hands from "../assets/hands.png";
+import hands from "../assets/hands.webp";
 import Leaf from "../assets/svg_icons/leaf.svg";
 import shieldIcon from "../assets/svg_icons/shield-check.svg"
 import idea from "../assets/svg_icons/idea.svg"
@@ -52,7 +52,7 @@ export default function About() {
         </div>
 
         <div className="about-photo">
-          <img src="/images/about-handmade.png" alt="Ručni rad s ljubavlju"/>
+          <img src="/images/about-handmade.webp" alt="Ručni rad s ljubavlju"/>
         </div>
       </div>
 

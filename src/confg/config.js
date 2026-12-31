@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Mohair Studio',
   url: 'https://mohair-studio.rs',
-  logo: '/logo.png',
+  logo: '/logo.webp',
   description:
     'Mohair Studio – ručno pletena odeća, igračke, ćebad i poklon setovi od pažljivo odabranih prirodnih materijala.',
   city: 'Beograd',
